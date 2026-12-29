@@ -1,17 +1,24 @@
 #!/usr/bin/env python3
 """
-BackupPro v3.0 - Professional Edition
+BackupPro - Professional Edition
 Complete backup suite with security fixes, error handling, and full functionality.
 
 Author: Updated & Secured Version
 Date: 2026-02-06
 """
 
+import sys
+
+VERSION = "3.0"
+
+if __name__ == "__main__" and sys.argv[1:] == ["--version"]:
+    print(f"BackupPro v{VERSION}")
+    sys.exit(0)
+
 import tkinter as tk
 import customtkinter as ctk
 from tkinter import filedialog, messagebox, simpledialog
 import os
-import sys
 import shutil
 import json
 import datetime
@@ -473,7 +480,7 @@ class BackupPro(ctk.CTk):
     def __init__(self):
         super().__init__()
         
-        self.title("BackupPro v3.0 | Professional Backup Suite")
+        self.title(f"BackupPro v{VERSION} | Professional Backup Suite")
         self.geometry("1300x900")
         ctk.set_appearance_mode("Dark")
         ctk.set_default_color_theme("blue")
@@ -498,7 +505,7 @@ class BackupPro(ctk.CTk):
         # Start UI update loop
         self.after(100, self.process_ui_queue)
         
-        logger.info("BackupPro v3.0 started successfully")
+        logger.info("BackupPro v%s started successfully", VERSION)
     
     # ==================== CONFIGURATION MANAGEMENT ====================
     
@@ -586,7 +593,7 @@ class BackupPro(ctk.CTk):
         
         ctk.CTkLabel(
             title_frame,
-            text="💾 BackupPro v3.0",
+            text=f"💾 BackupPro v{VERSION}",
             font=("Segoe UI", 24, "bold")
         ).pack(anchor="w")
         
@@ -4843,15 +4850,15 @@ class BackupPro(ctk.CTk):
     def show_help(self):
         """Show help dialog."""
         dialog = ctk.CTkToplevel(self)
-        dialog.title("Help - BackupPro v3.0")
+        dialog.title(f"Help - BackupPro v{VERSION}")
         dialog.geometry("700x600")
         dialog.transient(self)
         
         help_text = ctk.CTkTextbox(dialog, font=("Consolas", 11), wrap="word")
         help_text.pack(fill="both", expand=True, padx=20, pady=20)
         
-        help_content = """
-BackupPro v3.0 - Professional Backup Suite
+        help_content = f"""
+BackupPro v{VERSION} - Professional Backup Suite
 ==========================================
 
 QUICK START
