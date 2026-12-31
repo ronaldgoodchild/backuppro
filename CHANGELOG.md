@@ -3,6 +3,7 @@
 Reconstructed from the original development history (February - July 2026).
 
 ## [Unreleased]
+- Added `--version` to print the same version as the desktop app without opening a window.
 - Security: NAS and email passwords are stored in Windows Credential Manager (`keyring`) instead of plain text in `backup_config.json`; legacy configs migrate automatically
 - Renamed `backuppro3.py` to `backuppro.py`; added requirements, docs, CI
 

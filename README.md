@@ -35,6 +35,8 @@ pip install -r requirements.txt
 python backuppro.py
 ```
 
+Run `python backuppro.py --version` to check the installed version without starting the GUI or loading backup settings.
+
 ## Documentation
 
 - [Installation guide](docs/INSTALLATION.md)
